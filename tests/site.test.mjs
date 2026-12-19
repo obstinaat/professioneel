@@ -56,3 +56,23 @@ test('presenteert ons als financieel consultants', () => {
   assert.match(text, /consultant/i);
   assert.match(text, /financi/i);
 });
+
+test('helpdesk saskAI staat rechtsonder en vraagt na 10 seconden of je een vraag hebt', () => {
+  assert.match(html, /<aside id="sask"[^>]*>/);
+  assert.match(html, /#sask\{position:fixed;right:[^;]+;bottom:/);
+  assert.match(text, /saskAI/);
+  assert.match(text, /Heeft u een vraag\?/);
+  assert.match(html, /<symbol id="sas"/, 'avatar van saskAI ontbreekt');
+  assert.match(html, /setTimeout\([^]*?sk-bub|bub\.classList\.add\('on'\)\},10000\)/);
+});
+
+test('saskAI geeft op de snelknoppen een passend antwoord', () => {
+  const src = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('const answers='));
+  const answers = eval(src.match(/const answers=(\[[\s\S]*?\n  \]);/)[1]);
+  const pick = q => answers.find(([re]) => re.test(q))?.[1] ?? '';
+  assert.match(pick('Wat kost het?'), /marktconform/);
+  assert.match(pick('Waarom die naam?'), /knipoog/);
+  assert.match(pick('Wat doen jullie?'), /doorlichting/);
+  assert.match(pick('Ben jij echt?'), /vaste antwoorden/);
+  assert.equal(pick('xyz'), '');
+});

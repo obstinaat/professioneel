@@ -144,6 +144,46 @@ form button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
 footer{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* saskAI helpdesk */
+#sask{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-size:16px}
+.av{display:block;border-radius:50%;flex:none}
+#sk-btn{width:68px;height:68px;border-radius:50%;border:3px solid var(--bg);padding:0;background:#f3e9e2;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.22);position:relative}
+#sk-btn .av{width:100%;height:100%}
+#sk-btn::after{content:"";position:absolute;right:2px;bottom:4px;width:14px;height:14px;border-radius:50%;background:#1fb35c;border:3px solid var(--bg)}
+#sk-btn:focus-visible,#sask button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#sk-bub{display:none;max-width:290px;background:var(--bg);color:var(--ink);border:2px solid var(--rule);padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.18);position:relative;animation:pop .35s ease-out}
+#sk-bub.on{display:block}
+#sk-bub::after{content:"";position:absolute;right:26px;bottom:-10px;width:16px;height:16px;background:var(--bg);border-right:2px solid var(--rule);border-bottom:2px solid var(--rule);transform:rotate(45deg)}
+#sk-bub p{margin:0 28px 12px 0}
+#sk-bub b{color:var(--red)}
+#sk-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:var(--grey);font-size:24px;cursor:pointer}
+.sk-row{display:flex;gap:8px;flex-wrap:wrap}
+.sk-chip{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.sk-chip:hover{background:var(--ink);color:var(--bg)}
+.sk-chip.solid{background:var(--red);border-color:var(--red);color:#fff}
+#sk-pan{display:none;flex-direction:column;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 120px));background:var(--bg);color:var(--ink);border:2px solid var(--rule);box-shadow:0 14px 40px rgba(0,0,0,.25);animation:pop .3s ease-out}
+#sk-pan.on{display:flex}
+.sk-head{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;background:var(--ink);color:var(--bg)}
+.sk-head .av{width:44px;height:44px;background:#f3e9e2}
+.sk-head div{flex:1}
+.sk-head b{display:block;font-size:17px}
+.sk-head small{font-size:13px;opacity:.8}
+.sk-head small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1fb35c;margin-right:6px}
+#sk-close{width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;cursor:pointer}
+#sk-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.m{max-width:85%;padding:10px 14px;line-height:1.45;font-size:15px}
+.m.bot{background:var(--bg);border:1px solid var(--hair);align-self:flex-start}
+.m.me{background:var(--ink);color:var(--bg);align-self:flex-end}
+.m.dots{color:var(--grey);letter-spacing:3px}
+.m button{margin-top:8px}
+#sk-quick{padding:10px 12px 0;border-top:1px solid var(--hair)}
+#sk-quick .sk-chip{font-size:14px;min-height:40px;padding:0 10px}
+#sk-form{display:flex;gap:8px;padding:10px 12px 12px}
+#sk-form input{flex:1;min-height:44px;border-radius:0}
+#sk-form button{min-width:76px;font:inherit;font-weight:800;border:0;background:var(--red);color:#fff;cursor:pointer}
+.sk-note{font-size:13px;color:var(--grey);padding:0 12px 10px;margin:0}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
 </style>
 </head>
 <body>
@@ -328,6 +368,112 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span>Rendement uit het verleden biedt geen garantie voor de toekomst. Onze grappen ook niet.</span>
   </div>
 </footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sas" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="32" fill="#f3e9e2"/>
+    <path d="M14 36C12 17 22 8 32 8s20 9 18 28c0 7-3 11-6 12H20c-4-1-6-5-6-12Z" fill="#5a3322"/>
+    <path d="M27 40h10v9H27z" fill="#e3ad8b"/>
+    <path d="M8 64c1-11 11-17 24-17s23 6 24 17Z" fill="#e4002b"/>
+    <path d="M26 47.5 32 54l6-6.5Z" fill="#fff"/>
+    <ellipse cx="32" cy="29" rx="12" ry="14" fill="#f2c4a5"/>
+    <path d="M20 27c-1-11 7-15 14-14 8 1 12 7 11 14-5-5-12-7-18-5-3 1-5 3-7 5Z" fill="#5a3322"/>
+    <path d="M25 30q2.5-3 5 0M34 30q2.5-3 5 0" fill="none" stroke="#3a2218" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="24.5" cy="34.5" r="2.3" fill="#ee8f7f" opacity=".55"/><circle cx="39.5" cy="34.5" r="2.3" fill="#ee8f7f" opacity=".55"/>
+    <path d="M27 36q5 6.5 10 0q-5 2.6-10 0Z" fill="#b8402f"/>
+    <path d="M18 29C18 12 46 12 46 29" fill="none" stroke="#1d1d1d" stroke-width="2.6"/>
+    <rect x="15" y="25" width="5.5" height="10" rx="2.2" fill="#1d1d1d"/><rect x="43.5" y="25" width="5.5" height="10" rx="2.2" fill="#1d1d1d"/>
+    <path d="M18 34q1 7 9 7" fill="none" stroke="#1d1d1d" stroke-width="1.9" stroke-linecap="round"/><circle cx="28" cy="41" r="2" fill="#1d1d1d"/>
+  </symbol>
+</svg>
+
+<aside id="sask" aria-label="Helpdesk saskAI">
+  <div id="sk-pan" role="dialog" aria-labelledby="sk-name">
+    <div class="sk-head">
+      <svg class="av" viewBox="0 0 64 64" aria-hidden="true"><use href="#sas"/></svg>
+      <div><b id="sk-name">saskAI</b><small>Online, kanker behulpzaam</small></div>
+      <button id="sk-close" type="button" aria-label="Sluit helpdesk">×</button>
+    </div>
+    <div id="sk-log" aria-live="polite"></div>
+    <div id="sk-quick" class="sk-row"></div>
+    <form id="sk-form" autocomplete="off">
+      <input id="sk-q" name="sk-q" aria-label="Uw vraag aan saskAI" placeholder="Stel uw vraag…">
+      <button type="submit">Stuur</button>
+    </form>
+    <p class="sk-note">saskAI geeft vaste antwoorden. Voor echt advies mailt u Chantalle en Timo.</p>
+  </div>
+  <div id="sk-bub" role="status">
+    <button id="sk-x" type="button" aria-label="Sluit melding">×</button>
+    <p>Hoi! Ik ben <b>saskAI</b>. Heeft u een vraag?</p>
+    <div class="sk-row">
+      <button class="sk-chip solid" type="button" id="sk-yes">Ja, graag</button>
+      <button class="sk-chip" type="button" id="sk-no">Nee, ik kijk rond</button>
+    </div>
+  </div>
+  <button id="sk-btn" type="button" aria-label="Open helpdesk saskAI" aria-expanded="false" aria-controls="sk-pan">
+    <svg class="av" viewBox="0 0 64 64" aria-hidden="true"><use href="#sas"/></svg>
+  </button>
+</aside>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const pan=$('sk-pan'),bub=$('sk-bub'),btn=$('sk-btn'),log=$('sk-log'),q=$('sk-q');
+  const store={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+
+  const contactBtn='<button type="button" class="sk-chip solid" data-go="contact">Naar het contactformulier</button>';
+  const answers=[
+    [/\b(prijs|prijzen|kost|kosten|duur|tarief|tarieven|geld|offerte|uurtarief)\b/i,'Wij rekenen marktconform. Kanker marktconform. Voor een offerte op maat kunt u het beste even contact opnemen.',true],
+    [/\b(naam|kanker|slogan|vloek\w*|scheld\w*)\b/i,'Het is een knipoog. Chantalle en Timo houden zich al jaren dagelijks met kanker bezig, dus ze vinden dat ze het recht hebben verdiend. Wie ze kent, weet dat het allebei klopt.'],
+    [/\b(dienst\w*|doen|aanbod|consult\w*|advies|adviseren|doorlichting|kostenreductie|risico\w*|second)\b/i,'Financiële doorlichting, kostenreductie, risicobeheersing en een second opinion. Grondig en zonder poespas. Wat klein begint, zien ze vroeg.'],
+    [/\b(contact|mail|e-mail|bellen|bel|afspraak|kennismak\w*|spreken)\b/i,'Leuk! Via het contactformulier onderaan de pagina komt uw bericht direct bij Chantalle en Timo terecht.',true],
+    [/\b(wie|chantalle|timo|team|jullie)\b/i,'Chantalle en Timo, twee consultants die samen kanker professioneel zijn. Chantalle leest een balans zoals een ander een scan. Timo snijdt in kosten, nooit in de verkeerde.'],
+    [/\b(recessie|crisis|inflatie|rente|beurs|koers\w*|aandelen)\b/i,'Vervelend, maar met de juiste aanpak komt u erdoorheen. Van recessie naar remissie, zeggen ze hier op kantoor.'],
+    [/\b(ai|robot|bot|mens|echt|chatgpt|computer)\b/i,'Ik ben saskAI. AI staat voor Altijd Inzetbaar. Eerlijk is eerlijk: ik geef vaste antwoorden. Voor het echte werk heeft u Chantalle en Timo nodig.'],
+    [/\b(bedankt|dank|dankjewel|dankuwel|top|super|thanks)\b/i,'Graag gedaan. Kanker graag gedaan.'],
+    [/\b(hoi|hallo|hey|hi|goedemorgen|goedemiddag|goedenavond)\b/i,'Hallo! Waarmee kan ik u helpen?']
+  ];
+  const quick=['Wat doen jullie?','Wat kost het?','Waarom die naam?','Ben jij echt?'];
+
+  const add=(text,who,html)=>{
+    const m=document.createElement('div');
+    m.className='m '+who;
+    m.textContent=text;
+    if(html)m.insertAdjacentHTML('beforeend','<br>'+html);
+    log.append(m);log.scrollTop=log.scrollHeight;return m;
+  };
+  const reply=txt=>{
+    const hit=answers.find(([re])=>re.test(txt));
+    const [text,withBtn]=hit?[hit[1],hit[2]]:['Goede vraag. Kanker goede vraag zelfs. Die kan ik niet zelf beantwoorden, maar Chantalle en Timo wel.',true];
+    const d=add('•••','bot dots');
+    setTimeout(()=>{d.remove();add(text,'bot',withBtn&&contactBtn)},650);
+  };
+  const ask=txt=>{if(!txt.trim())return;add(txt,'me');reply(txt)};
+
+  let started=false;
+  const open=()=>{
+    bub.classList.remove('on');pan.classList.add('on');btn.setAttribute('aria-expanded','true');store.set('sk-seen','1');
+    if(!started){started=true;add('Hoi, ik ben saskAI, de digitale helpdesk van Chantalle en Timo. Waarmee kan ik u helpen?','bot')}
+    setTimeout(()=>q.focus(),50);
+  };
+  const close=()=>{pan.classList.remove('on');btn.setAttribute('aria-expanded','false');btn.focus()};
+
+  $('sk-quick').innerHTML=quick.map(t=>`<button type="button" class="sk-chip">${t}</button>`).join('');
+  $('sk-quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+  log.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){close();document.getElementById(b.dataset.go).scrollIntoView();$('naam').focus({preventScroll:true})}});
+  $('sk-form').addEventListener('submit',e=>{e.preventDefault();ask(q.value);q.value=''});
+  btn.addEventListener('click',()=>pan.classList.contains('on')?close():open());
+  $('sk-close').addEventListener('click',close);
+  $('sk-yes').addEventListener('click',open);
+  const dismiss=()=>{bub.classList.remove('on');store.set('sk-seen','1')};
+  $('sk-x').addEventListener('click',dismiss);
+  $('sk-no').addEventListener('click',dismiss);
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(pan.classList.contains('on'))close();else dismiss()}});
+
+  // Na 10 seconden vraagt saskAI of u een vraag heeft (één keer per bezoek)
+  setTimeout(()=>{if(!store.get('sk-seen')&&!pan.classList.contains('on'))bub.classList.add('on')},10000);
+}
+</script>
 
 <script>
 {
