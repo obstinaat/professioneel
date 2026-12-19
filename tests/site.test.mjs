@@ -22,9 +22,12 @@ test('de slogan staat op de pagina', () => {
   assert.match(text, /Timo/);
 });
 
+// Alle tekst incl. scripts (sommige teksten worden door het script ingevoegd)
+const allText = html.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
+
 test('nergens staat dat we arts zijn', () => {
   const verboden = /\b(arts|artsen|dokter|dokters|oncoloog|oncologen|oncologie|oncologisch\w*|ziekenhuis\w*|patiënt\w*|medisch\w*|specialist\w*|chemo\w*|tumor\w*)\b/gi;
-  const hits = text.match(verboden);
+  const hits = allText.match(verboden);
   assert.equal(hits, null, `Verboden woorden gevonden: ${hits}`);
 });
 
@@ -47,4 +50,9 @@ test('laadt alleen Google Fonts van buitenaf', () => {
 
 test('contactformulier heeft de verplichte velden', () => {
   for (const id of ['naam', 'email', 'bericht']) assert.match(html, new RegExp(`id="${id}"[^>]*required`));
+});
+
+test('presenteert ons als financieel consultants', () => {
+  assert.match(text, /consultant/i);
+  assert.match(text, /financi/i);
 });
